@@ -1,12 +1,12 @@
-#Welcome to NoK-WebDAV
+# Welcome to NoK-WebDAV
 This is a Joomla component (tested on Joomla 3.x) for providing WebDAV support from Joomla.
 
-##Benefits
-*Your Joomla users can use WebDAV (Cloud space) with their username / password
-*You can provide multiple shares/containers with different permissions for read, create, change and delete
+## Benefits
+* Your Joomla users can use WebDAV (Cloud space) with their username / password
+* You can provide multiple shares/containers with different permissions for read, create, change and delete
 
-##Hints
-*For CGI/FastCGI you need to add a .htaccess (see below)
+## Hints
+* For CGI/FastCGI you need to add a .htaccess (see below)
 
 ###CGI/FastCGI
 Add a new file called .htaccess to components/com_nokwebdav
