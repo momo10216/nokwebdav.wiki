@@ -8,18 +8,18 @@ This is a Joomla component (tested on Joomla 3.x) for providing WebDAV support f
 ## Hints
 * For CGI/FastCGI you need to add a .htaccess (see below)
 
-###CGI/FastCGI
+### CGI/FastCGI
 Add a new file called .htaccess to components/com_nokwebdav
-####1. solution
-	<IfModule mod_rewrite.c>
-		RewriteEngine on
-		RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
-	</IfModule>
-####2. solution
-	<IfModule mod_rewrite.c>
-		RewriteEngine on
-		RewriteCond %{HTTP:Authorization} ^Basic.*
-		RewriteRule ^(.*) $1?Authorization=%{HTTP:Authorization} [QSA,C]
-		RequestHeader unset Authorization
-	</IfModule>
+#### 1. solution
+    <IfModule mod_rewrite.c>
+    	RewriteEngine on
+    	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
+    </IfModule>
+#### 2. solution
+     <IfModule mod_rewrite.c>
+     	RewriteEngine on
+    	RewriteCond %{HTTP:Authorization} ^Basic.*
+    	RewriteRule ^(.*) $1?Authorization=%{HTTP:Authorization} [QSA,C]
+    	RequestHeader unset Authorization
+    </IfModule>
 
