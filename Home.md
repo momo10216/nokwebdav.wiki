@@ -26,6 +26,7 @@ Add a new file called .htaccess to components/com_nokwebdav
 
 ### Disable direct access
 Add a new file called .htaccess to your shared directory:
+
     AuthType Basic
     AuthName "Test"
     Require valid-user
