@@ -10,12 +10,12 @@ This is a Joomla component (tested on Joomla 3.x) for providing WebDAV support f
 
 ### CGI/FastCGI
 Add a new file called .htaccess to components/com_nokwebdav
-#### 1. solution
+#### 1. Solution
     <IfModule mod_rewrite.c>
     	RewriteEngine on
     	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
     </IfModule>
-#### 2. solution
+#### 2. Solution
      <IfModule mod_rewrite.c>
      	RewriteEngine on
     	RewriteCond %{HTTP:Authorization} ^Basic.*
