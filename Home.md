@@ -7,6 +7,7 @@ This is a Joomla component (tested on Joomla 3.x) for providing WebDAV support f
 
 ## Hints
 * For CGI/FastCGI you need to add a .htaccess (see below)
+* If your shared directory are accessable from internet, disable access
 
 ### CGI/FastCGI
 Add a new file called .htaccess to components/com_nokwebdav
@@ -16,10 +17,15 @@ Add a new file called .htaccess to components/com_nokwebdav
     	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
     </IfModule>
 #### 2. Solution
-     <IfModule mod_rewrite.c>
+    <IfModule mod_rewrite.c>
      	RewriteEngine on
     	RewriteCond %{HTTP:Authorization} ^Basic.*
     	RewriteRule ^(.*) $1?Authorization=%{HTTP:Authorization} [QSA,C]
     	RequestHeader unset Authorization
     </IfModule>
 
+### Disable direct access
+Add a new file called .htaccess to your shared directory:
+    AuthType Basic
+    AuthName "Test"
+    Require valid-user
