@@ -23,7 +23,8 @@ Add a new file called .htaccess to components/com_nokwebdav
     	RewriteRule ^(.*) $1?Authorization=%{HTTP:Authorization} [QSA,C]
     	RequestHeader unset Authorization
     </IfModule>
-
+#### 3. Solution (Apache 2.4)
+    CGIPassAuth on
 ### Disable direct access
 Add a new file called .htaccess to your shared directory:
 
